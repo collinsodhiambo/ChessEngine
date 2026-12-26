@@ -18,6 +18,13 @@ A high-performance chess engine written from scratch in C++ (17), exposed to Pyt
   - Displays captured pieces.
   - Game over and "New Game" screens.
 
+  ## Benchmark Results:
+  - ((venv) ) collins@collins:~/ChessEngine$ python benchmark.py
+    - Games: 200 | Moves: 37127 | Time: 0.991s
+    - Rollouts/sec: 201.7
+    - Moves/sec:    37449.5
+
+
 ## Project Structure
 
 ChessEngine/
