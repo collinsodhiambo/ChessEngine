@@ -21,7 +21,7 @@ A high-performance chess engine written from scratch in C++ (17), exposed to Pyt
 ## Project Structure
 
 ChessEngine/
-├── chess.cpython-310-x86_64-linux-gnu.so
+├── chess.cpython-312-x86_64-linux-gnu.so
 ├── chess_engine
 ├── gui.py
 ├── images
@@ -49,35 +49,35 @@ ChessEngine/
 
 ## How to Build and Run
 
-This project was built on **Ubuntu 24.04** with **Python 3.10**.
+This project was built on **Ubuntu 24.04** with **Python 3.12**.
 
 ### 0. Prerequisites
 
-You must have the C++ build tools and the Python 3.10 development headers.
+You must have the C++ build tools and the Python 3.12 development headers.
 
 ```bash
 sudo apt update
 sudo apt install build-essential python3.10-dev
-
+```
 ### 1. Clone this repository
 First clone the project on your local machine the cd into it
 
 ```bash
 git clone [https://github.com/collinsodhiambo/ChessEngine.git](https://github.com/collinsodhiambo/ChessEngine.git)
 cd ChessEngine
-
+```
 ### 2. Setup Python Environment
 I recommend using a virtual environment
 
 ```bash
-python3.10 -m venv venv
+python3.12 -m venv venv
 source venv/bin/activate
 pip install pybind11 pygame
-
+```
 ### 3. Compile the C++ Module
 From the root ChessEngine/ directory, run the following command:
 ```bash
-g++ -O3 -shared -std=c++17 -fPIC $(python3.10 -m pybind11 --includes) $(python3.10-config --includes) src/bindings.cpp src/Board.cpp -o chess$(python3.10-config --extension-suffix)
+g++ -O3 -shared -std=c++17 -fPIC $(python3.12 -m pybind11 --includes) $(python3.12-config --includes) src/bindings.cpp src/Board.cpp -o chess$(python3.12-config --extension-suffix)
 ````
 
 Note that we used the name **chess**. In the event you have another python module by that name:
