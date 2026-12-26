@@ -131,18 +131,51 @@ void Board::makeMove(const Move &move)
 	int pieceToMove = m_board[move.from_row][move.from_col];
 	int capturedPiece = m_board[move.to_row][move.to_col]; // Piece on target square
 
-	//  Disable Castling Rights
+	// Disable Castling Rights when a king or rook moves
 	if (pieceToMove == W_KING)
 	{
 		m_canWhiteKingSide = false;
 		m_canWhiteQueenSide = false;
 	}
-	if (move.from_row == 0)
+	else if (pieceToMove == B_KING)
 	{
-		if (move.from_col == 0)
-			m_canBlackQueenSide = false; // a8 Rook
-		if (move.from_col == 7)
-			m_canBlackKingSide = false; // h8 Rook
+		m_canBlackKingSide = false;
+		m_canBlackQueenSide = false;
+	}
+
+	if (move.from_row == 7 && move.from_col == 0)
+	{
+		m_canWhiteQueenSide = false; // a1 Rook moved
+	}
+	else if (move.from_row == 7 && move.from_col == 7)
+	{
+		m_canWhiteKingSide = false; // h1 Rook moved
+	}
+	else if (move.from_row == 0 && move.from_col == 0)
+	{
+		m_canBlackQueenSide = false; // a8 Rook moved
+	}
+	else if (move.from_row == 0 && move.from_col == 7)
+	{
+		m_canBlackKingSide = false; // h8 Rook moved
+	}
+
+	// Also disable castling if a rook is captured on its starting square
+	if (move.to_row == 7 && move.to_col == 0)
+	{
+		m_canWhiteQueenSide = false;
+	}
+	else if (move.to_row == 7 && move.to_col == 7)
+	{
+		m_canWhiteKingSide = false;
+	}
+	else if (move.to_row == 0 && move.to_col == 0)
+	{
+		m_canBlackQueenSide = false;
+	}
+	else if (move.to_row == 0 && move.to_col == 7)
+	{
+		m_canBlackKingSide = false;
 	}
 
 	if (capturedPiece != EMPTY)
@@ -711,7 +744,6 @@ std::vector<Move> Board::getLegalMoves()
 		}
 	}
 
-	// Filter for truly legal moves
 	// Filter for truly legal moves without copying Board/history vectors
 	for (const Move &move : pseudoLegalMoves)
 	{
