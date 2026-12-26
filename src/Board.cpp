@@ -712,21 +712,44 @@ std::vector<Move> Board::getLegalMoves()
 	}
 
 	// Filter for truly legal moves
+	// Filter for truly legal moves without copying Board/history vectors
 	for (const Move &move : pseudoLegalMoves)
 	{
-		// Create a copy of the Board
-		Board testBoard = *this;
+		int pieceToMove = m_board[move.from_row][move.from_col];
+		int capturedPiece = m_board[move.to_row][move.to_col];
 
-		// Make the move on the copy
-		testBoard.makeMove(move);
+		// Track en passant capture if applicable
+		bool isEnPassant = (std::abs(pieceToMove) == W_PAWN &&
+			move.to_row == m_enPassantTarget.first &&
+			move.to_col == m_enPassantTarget.second);
+		int epRow = m_whiteToMove ? (move.to_row + 1) : (move.to_row - 1);
+		int epCaptured = isEnPassant ? m_board[epRow][move.to_col] : EMPTY;
 
-		// Check if the King of the player who just moved is in check.
-		if (!testBoard.isKingInCheck(m_whiteToMove))
+		// Apply move directly to m_board
+		m_board[move.to_row][move.to_col] = (move.promotion_piece != EMPTY)
+			? move.promotion_piece
+			: pieceToMove;
+		m_board[move.from_row][move.from_col] = EMPTY;
+		if (isEnPassant)
+		{
+			m_board[epRow][move.to_col] = EMPTY;
+		}
+
+		// Test legality for the side making the move
+		if (!isKingInCheck(m_whiteToMove))
 		{
 			legalMoves.push_back(move);
 		}
+
+		// Restore m_board
+		m_board[move.from_row][move.from_col] = pieceToMove;
+		m_board[move.to_row][move.to_col] = capturedPiece;
+		if (isEnPassant)
+		{
+			m_board[epRow][move.to_col] = epCaptured;
+		}
 	}
-	return legalMoves; // Fully filtered
+	return legalMoves;
 }
 
 bool Board::isSquareAttacked(int row, int col, bool byWhite)
